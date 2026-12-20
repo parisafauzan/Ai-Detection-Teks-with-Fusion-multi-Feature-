@@ -1,288 +1,118 @@
 # Detection of AI-Generated Indonesian News Using Multi-Feature Fusion
 
-[![Research status](https://img.shields.io/badge/status-research%20archive-2f6f9f)](#project-status)
-[![Language](https://img.shields.io/badge/language-Python-3776AB?logo=python&logoColor=white)](#reproducibility)
-[![Task](https://img.shields.io/badge/task-AI--generated%20text%20detection-6f42c1)](#research-overview)
-[![Domain](https://img.shields.io/badge/domain-Indonesian%20news-b65f00)](#datasets)
+Research code, data, and results for detecting AI-generated Indonesian news text. Four feature families
+(stylometry, perplexity, TF-IDF, and IndoBERT embeddings) are fused into one 469-dimensional vector and classified
+with tree-based ensembles (Random Forest, XGBoost, CatBoost). The models are evaluated by grouped cross-validation on
+the Indonesian news partition of M4 and on an independent external set from three publishers and three generators.
 
-This repository contains the research code, selected data, trained artifacts, evaluation outputs, and demonstration application developed for detecting **AI-generated Indonesian news text**. The study combines stylometric, probabilistic, lexical, and contextual-semantic signals and evaluates them with decision-tree ensemble classifiers.
+## Method
 
-The repository is intended as a research archive that supports inspection of the experimental workflow and limited reproducibility of the reported results.
-
-## Research overview
-
-Recent language models can produce Indonesian news articles that closely resemble human writing. Detectors based on only one signal may perform well in-distribution but become less reliable when the publisher, writing style, or text generator changes.
-
-This study investigates whether complementary feature families improve detection across both internal and external evaluation settings. The main research questions are:
-
-1. How accurately can multi-feature fusion distinguish human-written and AI-generated Indonesian news?
-2. How does each feature family contribute across Random Forest, XGBoost, and CatBoost?
-3. Does the final model generalize to news publishers and text generators that differ from those represented during training?
-4. Which errors can be recovered by alternative feature combinations or classifiers?
-
-## Main contributions
-
-- A **469-dimensional multi-feature representation** combining four complementary feature families.
-- A controlled comparison of **all 15 non-empty feature combinations** across three ensemble classifiers, resulting in 45 evaluated configurations.
-- Leakage-aware evaluation using **5-fold GroupKFold** with `source_id` as the grouping key.
-- External validation across three publishers—Kompas, Liputan6, and Detik—and three generators—GPT, Gemini, and Claude.
-- Out-of-fold error analysis covering feature-configuration recovery, cross-model recovery, and persistent misclassifications.
-
-## Method summary
-
-The final representation combines:
-
-| Feature family | Purpose | Initial dimension | Processing | Final dimension |
+| Feature family | Signal | Raw dimension | Processing | Final dimension |
 | --- | --- | ---: | --- | ---: |
-| Stylometry | Writing style and document structure | 18 | Standardization | 18 |
-| Perplexity | Token-sequence predictability from Indonesian GPT-2 | 1 | Standardization | 1 |
-| TF-IDF | Lexical and short-phrase patterns | Up to 1,000 | Truncated SVD | 300 |
-| IndoBERT | Contextual-semantic information | 768 | PCA | 150 |
-| **Full fusion** | Concatenation of all representations | — | Feature concatenation | **469** |
+| Stylometry | Writing style and document structure | 18 | Standard scaling | 18 |
+| Perplexity | Predictability under an Indonesian GPT-2 (`cahya/gpt2-small-indonesian-522M`) | 1 | Standard scaling | 1 |
+| TF-IDF | Lexical and short-phrase patterns | up to 1,000 | Truncated SVD | 300 |
+| IndoBERT | Contextual semantics (`indobenchmark/indobert-base-p1`, [CLS]) | 768 | Standard scaling + PCA | 150 |
+| **Full fusion** | Concatenation | | | **469** |
 
-The general workflow is:
+Every learned transformation (TF-IDF, SVD, PCA, imputation, scaling) is fitted on the training folds only.
+Cross-validation uses 5 folds in which near-duplicate human articles and the two documents of each human–AI pair
+always stay in the same fold (`group_regrouped`, see `01_dataset_audit.ipynb`).
 
-```text
-Paired human–AI documents
-        ↓
-Text preprocessing and minimum-length filtering
-        ↓
-Stylometry + Perplexity + TF-IDF + IndoBERT
-        ↓
-Truncated SVD and PCA for high-dimensional features
-        ↓
-Feature concatenation and fold-specific standardization
-        ↓
-Random Forest / XGBoost / CatBoost
-        ↓
-Internal GroupKFold evaluation
-        ↓
-External cross-source and cross-generator validation
-        ↓
-Ablation and error analysis
-```
+## Data
 
-## Datasets
-
-| Dataset | Role | Size used in evaluation | Composition |
-| --- | --- | ---: | --- |
-| M4 Indonesian news partition | Training and internal cross-validation | 5,979 documents | 2,979 human; 3,000 AI |
-| External paired news dataset | Cross-source and cross-generator evaluation | 1,640 documents | 820 human; 820 AI |
-
-### Internal dataset
-
-The internal corpus is derived from the Indonesian news partition of the M4 benchmark. Each human-written article is paired with an AI-generated article describing the same event. After minimum-length filtering, 5,979 documents are used for modeling.
-
-`source_id` identifies documents that describe the same event. It is also used as the GroupKFold key so that paired human and AI documents never appear simultaneously in the training and validation subsets of a fold.
-
-### External dataset
-
-The external dataset contains paired news texts from Kompas, Liputan6, and Detik. Its AI-generated documents were produced using GPT, Gemini, and Claude. Gemini and Claude were not represented in the internal training corpus.
-
-The dataset record is available on Zenodo:
-
-- **DOI:** [10.5281/zenodo.22006290](https://doi.org/10.5281/zenodo.22006290)
-- **License:** CC BY 4.0, as specified in the Zenodo record
-
-### Data files in this repository
-
-| Path | Description |
+| File | Description |
 | --- | --- |
-| `data/dataset_berita_clean.csv` | Main internal dataset used by the notebook |
-| `data/berita_eksternal_clean_long.csv` | External evaluation dataset |
-| `data/id-newspaper_chatGPT (1).jsonl` | Supporting provenance data for the internal corpus |
+| `data/id-newspaper_chatGPT.jsonl` | Indonesian news partition of M4 (3,000 human–GPT-3.5-turbo pairs, source `id_newspapers_2018`) |
+| `data/dataset_berita_clean.csv` | M4 partition in long format (5,999 documents) |
+| `data/dataset_internal_final.csv` | Internal dataset used by the experiments: 5,979 documents (2,979 human, 3,000 AI) after removing texts under 20 words, with `group_regrouped` and `fold` |
+| `data/berita_eksternal_clean_long.csv` | External test set: 820 human–AI pairs (1,640 documents) from Kompas, Liputan6, and Detik; AI texts generated with GPT-5.4 Mini, Gemini 3.1 Pro, and Claude Sonnet 4.6 |
 
-> [!IMPORTANT]
-> Dataset availability in this repository does not override the license or redistribution terms of the original source. Verify the provenance and license of each file before redistribution. When a dataset cannot be redistributed, provide retrieval instructions or metadata instead of uploading the source data.
+The external set is also archived on Zenodo: [10.5281/zenodo.22006290](https://doi.org/10.5281/zenodo.22006290).
+It is used for evaluation only (never for training, tuning, or threshold selection).
 
-## Evaluation protocol
+## Notebooks
 
-- **Validation:** 5-fold GroupKFold
-- **Grouping key:** `source_id`
-- **Random seed:** `42`
-- **Primary metric:** F1-macro
-- **Additional metrics:** accuracy, ROC-AUC, precision, recall, training F1-macro, and train–validation gap
-- **Reported variation:** mean ± sample standard deviation across folds
-- **Model comparison:** Random Forest, XGBoost, and CatBoost
-- **Feature analysis:** 15 non-empty feature combinations × 3 classifiers
-- **Final external test:** 1,640 independently collected paired documents
+Run the main notebooks in order; later notebooks reuse the datasets and feature caches written by earlier ones.
 
-Data-dependent transformations—including TF-IDF fitting, Truncated SVD, PCA, imputation, and scaling—must be fitted only on the training portion of each fold to prevent leakage.
+| Notebook | Content | Outputs |
+| --- | --- | --- |
+| `notebooks/01_dataset_audit.ipynb` | Exact and near-duplicate detection, fold integrity, internal–external overlap, M4 provenance, external publication years | `results/01_dataset_audit/` |
+| `notebooks/02_shortcut_controls.ipynb` | Builds `dataset_internal_final.csv`; feature extraction; shortcut controls (length balancing, truncation, editorial-marker removal), component ablation, random-label control | `results/02_shortcut_controls/` |
+| `notebooks/03_main_experiment.ipynb` | 15 feature combinations × 3 classifiers, three-model diagnostics, error and recovery analysis | `results/03_main_experiment/` |
+| `notebooks/04_external_evaluation.ipynb` | Train on all internal data, test on the external set; results per generator and publisher; 2019–2020 sensitivity | `results/04_external_evaluation/` |
+| `notebooks/05_baselines.ipynb` | Fine-tuned IndoBERT (192 tokens), logistic regression on the fusion, [CLS] vs. mean pooling, perplexity threshold, Fast-DetectGPT | `results/05_baselines/` |
+| `notebooks/06_indobert_finetune_512.ipynb` | Fine-tuned IndoBERT with 512 tokens | `results/06_indobert_finetune_512/` |
+| `notebooks/07_statistical_tests.ipynb` | Repeated 5×5 grouped CV, Nadeau–Bengio and McNemar tests with Holm correction, leave-one-component-out ablation, nested CV | `results/07_statistical_tests/` |
+| `notebooks/08_statistical_tests_reference_config.ipynb` | Refits Random Forest and XGBoost in the repeated CV with the main-experiment hyperparameters; reported statistics | `results/08_statistical_tests_reference_config/` |
+| `notebooks/09_binoculars.ipynb` | Binoculars zero-shot detector with a small Qwen2.5-0.5B model pair | `results/09_binoculars/` |
 
-## Key results
+`notebooks/supplementary/` holds earlier and supporting experiments that use `GroupKFold` on `source_id`:
 
-### Internal full-fusion evaluation
+| Notebook | Content | Outputs |
+| --- | --- | --- |
+| `initial_experiment.ipynb` | First full pipeline (feature definitions, variance analysis, ablation, external test) and export of the demo model | `results/*.csv`, `figures/`, `models/` |
+| `s1_shallow_feature_baseline.ipynb` | Eight shallow surface features with four classifiers | `results/shallow_feature_baseline/` |
+| `s2_length_balanced_dataset.ipynb` | Length-balanced control dataset (coarsened exact matching) | `results/shortcut_controls/` |
+| `s3_fixed_length_datasets.ipynb` | 50/100/200-word truncation datasets | `results/shortcut_controls/` |
+| `s4_journalistic_cue_removal_dataset.ipynb` | Dateline and date-pattern removal dataset | `results/shortcut_controls/` |
+| `s5_full_fusion_controlled_evaluation.ipynb` | Full fusion on the S2–S4 datasets | `results/shortcut_controls/` |
+| `s6_comprehensive_shortcut_audit.ipynb` | Combined shortcut audit; its feature cache is reused by `02_shortcut_controls.ipynb` | `results/comprehensive_shortcut_audit/` |
 
-| Model | F1-macro | ROC-AUC | Train–validation gap | OOF errors |
-| --- | ---: | ---: | ---: | ---: |
-| Random Forest | 0.9722 ± 0.0027 | 0.9967 ± 0.0006 | 0.0245 ± 0.0025 | 166 |
-| XGBoost | 0.9828 ± 0.0017 | **0.9986 ± 0.0004** | 0.0172 ± 0.0017 | 103 |
-| **CatBoost** | **0.9838 ± 0.0015** | 0.9983 ± 0.0006 | **0.0162 ± 0.0015** | **97** |
+Feature caches, fine-tuning checkpoints, and archive files are not included in the repository; they are recreated when the
+notebooks are run. Perplexity, IndoBERT, and fine-tuning steps need a GPU (the experiments used an RTX 2050 with 4 GB);
+the other steps run on CPU.
 
-The reference zero-shot-style perplexity-threshold baseline reaches an out-of-fold F1-macro of **0.8947** and a ROC-AUC of **0.9460**.
+## Main results
 
-### External evaluation of the final model
+F1-macro; internal = out-of-fold over the 5 regrouped folds, external = trained on all internal data and tested on the 1,640 external documents.
 
-| Metric | Result |
-| --- | ---: |
-| Documents | 1,640 |
-| F1-macro | 0.9866 |
-| Accuracy | 0.9866 |
-| Balanced accuracy | 0.9866 |
-| ROC-AUC | 0.9992 |
-| Precision, AI class | 0.9819 |
-| Recall, AI class | 0.9915 |
-| Errors | 22 |
+| Model | Internal | External |
+| --- | ---: | ---: |
+| **Full fusion + CatBoost** | **0.9821** | **0.9866** |
+| Full fusion + XGBoost | 0.9819 | |
+| Full fusion + Random Forest | 0.9727 | |
+| Full fusion + logistic regression | 0.9766 | 0.9805 |
+| Fine-tuned IndoBERT, 512 tokens | 0.9878 | 0.9823 |
+| Fine-tuned IndoBERT, 192 tokens | 0.9563 | 0.9468 |
+| Binoculars (Qwen2.5-0.5B pair) | 0.9473 | 0.9616 |
+| Fast-DetectGPT | 0.9083 | 0.9462 |
+| Perplexity threshold | 0.8952 | 0.9267 |
 
-### Feature and error-analysis findings
+- External full-fusion CatBoost: ROC-AUC 0.9991, 13 false positives and 9 false negatives on 1,640 documents.
+- Shortcut controls (full-fusion CatBoost, internal): 0.9615 on length-balanced pairs; 0.8826 / 0.9313 / 0.9579 when cut to
+  50 / 100 / 200 words; 0.9823 with editorial markers removed; about 0.50 with permuted training labels.
+- Stylometry alone reaches 0.9354 internally; on the external set a shallow surface baseline drops to 0.8815 while the fusion holds.
 
-- Full fusion provides the highest F1-macro for CatBoost and XGBoost.
-- Random Forest performs best with stylometry and perplexity rather than full fusion.
-- Perplexity is the weakest individual feature but causes the largest decrease when removed from the CatBoost fusion, indicating a strong marginal contribution.
-- TF-IDF contributes the smallest marginal gain within full fusion because part of its lexical information is already represented by IndoBERT.
-- Among the 97 full-fusion CatBoost errors, 68, 82, and 90 documents are recovered by at least one three-feature, two-feature, and single-feature configuration, respectively.
-- Considering all alternative feature configurations jointly, 92 errors are recovered and five documents remain misclassified under every configuration.
-- Sixty-six CatBoost errors are shared by all three classifiers, while 31 are corrected by Random Forest, XGBoost, or both.
+Exact numbers, confidence intervals, and statistical tests are in the `results/` folders listed above.
 
-## Repository structure
+## Demo application
 
-```text
-AI-Text-Detection/
-├── notebooks/       # Main research notebook and experimental workflow
-├── data/            # Selected internal and external data
-├── models/          # Trained model artifacts
-├── results/         # Metrics, checkpoints, predictions, and error analyses
-├── figures/         # Figures generated from the experiments
-├── scripts/         # Supporting and model-export scripts
-└── apps/            # Web-based research demonstration
-```
+`apps/detektor-ai-teks/` contains a FastAPI backend and a React/Vite frontend. The backend loads
+`backend/artifacts/model_detektor_catboost_469.joblib`, a copy of `models/model_detektor_catboost_469.joblib`
+exported by `notebooks/supplementary/initial_experiment.ipynb`.
+See `apps/detektor-ai-teks/README.md` for setup.
 
-## Main notebook
+## Environment
 
-The main experimental workflow is provided in:
+Python 3 with pandas, NumPy, scikit-learn, XGBoost, CatBoost, PyTorch, Transformers, and Sastrawi. The serialised model
+was saved with scikit-learn 1.9.0 and CatBoost 1.2.10; use the same versions to load it.
 
-```text
-notebooks/AI_Detection_revisi_bab4_terurut_github.ipynb
-```
+## Limitations
 
-The notebook covers:
+- Developed and tested on Indonesian news; performance on other domains or languages is not established.
+- The internal training data contains only GPT-3.5-turbo text; other generators are covered by the external set only.
+- The external AI texts were generated from the human headlines with one prompt template, so the external set measures
+  transfer across publishers and generators under that protocol, not detection of arbitrary AI-written news.
+- Paraphrased or adversarially edited text was not evaluated.
+- A prediction is not proof of authorship and should not be the sole basis for academic, legal, or disciplinary decisions.
 
-- dataset loading and validation;
-- text preprocessing;
-- extraction of stylometry, perplexity, TF-IDF, and IndoBERT features;
-- dimensionality reduction with Truncated SVD and PCA;
-- construction of all non-empty feature combinations;
-- GroupKFold evaluation of Random Forest, XGBoost, and CatBoost;
-- external validation;
-- out-of-fold prediction and error analysis; and
-- model export for the demonstration application.
+## License and citation
 
-Run the notebook cells in order. IndoBERT and perplexity extraction can require substantial compute time and an internet connection when the required Hugging Face models are not already cached locally.
+The external dataset is licensed as described in `data/LICENSE-external-dataset.txt` and in its Zenodo record: the
+compilation, labels, metadata, and AI-generated texts under CC BY 4.0, while the original human-written articles remain the
+property of their publishers and are included for non-commercial research only. The M4 data are subject to the terms of the
+M4 benchmark.
 
-## Reproducibility
-
-### Recommended environment
-
-The trained artifacts are sensitive to library versions. The following versions are known to be important for compatibility:
-
-```text
-scikit-learn==1.9.0
-catboost==1.2.10
-```
-
-Use the environment specification included with the release, when available, and record the versions of Python, NumPy, pandas, XGBoost, PyTorch, Transformers, and other dependencies used for reproduction.
-
-### Reproduction checklist
-
-1. Confirm that the expected dataset files are available under `data/`.
-2. Verify the label mapping, pairing key, and minimum-length filtering.
-3. Run the main notebook from the first cell to the final evaluation cell.
-4. Keep `source_id` as the GroupKFold grouping key.
-5. Fit all learned preprocessing components within each training fold.
-6. Compare the generated fold metrics and out-of-fold predictions with the files under `results/`.
-7. Export model artifacts only after confirming that the feature order and dimensions match the training pipeline.
-
-> [!WARNING]
-> Changes to feature order, feature definitions, dimensionality-reduction settings, preprocessing, or model hyperparameters require retraining. A serialized model is not valid if the inference pipeline differs from the pipeline used during training.
-
-## Demonstration application
-
-The research demonstration is located at:
-
-```text
-apps/detektor-ai-teks/
-```
-
-It consists of a FastAPI backend and a React/Vite frontend. Application-specific setup instructions are available in `apps/detektor-ai-teks/README.md`.
-
-The backend expects the final model artifact at:
-
-```text
-apps/detektor-ai-teks/backend/artifacts/model_detektor_catboost_469.joblib
-```
-
-Transformer models are downloaded from Hugging Face during the first backend warm-up when they are not present in the local cache. Model caches are not stored in this repository.
-
-## Limitations and responsible use
-
-- The detector was developed for Indonesian news text with a minimum length of approximately 20 words.
-- The internal training corpus contains AI-generated text from GPT-3.5-turbo; broader generator coverage is evaluated only through the external dataset.
-- Performance outside the Indonesian news domain has not been established.
-- Paraphrased, adversarially edited, or deliberately obfuscated text may behave differently from the evaluated samples.
-- A prediction is not proof of authorship and should not be used as the sole basis for academic, legal, employment, or disciplinary decisions.
-- Model outputs should be interpreted together with provenance information, human review, and the context in which the text was produced.
-
-## Project status
-
-This repository is maintained as a **research archive and reproducibility package**. It is not presented as a production-ready authorship-verification service.
-
-Before creating a public GitHub release or Zenodo deposit, verify that the release includes:
-
-- the final notebook and supporting scripts;
-- an environment or dependency specification;
-- only data that may legally be redistributed;
-- trained models that are compatible with the documented pipeline;
-- generated metrics and figures required to verify the reported results;
-- a repository license;
-- citation metadata, preferably in `CITATION.cff`; and
-- a versioned release tag matching the Zenodo deposit.
-
-## Citation
-
-A permanent software citation should be added after the GitHub release has been archived on Zenodo. Replace this section with the final creator list, release title, version, year, and DOI from the Zenodo record.
-
-Suggested citation format:
-
-```text
-J. Pardede and P. Achmad Fauzan. (2026). Detection of AI-Generated Indonesian News Using
-Multi-Feature Fusion (Version 1.0.2) [Software]. Zenodo.
-https://doi.org/10.5281/zenodo.22804244
-```
-
-Suggested BibTeX template:
-
-```bibtex
-@software{ai_generated_indonesian_news_detection_2026,
-  author    = {Jasman pardede, and Paris Achmad F}
-  title     = {Detection of AI-Generated Indonesian News Using Multi-Feature Fusion},
-  year      = {2026},
-  version   = {1.0.2},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.22804244},
-  url       = {https://doi.org/10.5281/zenodo.22804244}
-}
-```
-
-## License
-
-The repository license has not yet been specified. Add a `LICENSE` file before publication and clearly distinguish between:
-
-1. the license for source code;
-2. the license for trained model artifacts; and
-3. the licenses and redistribution conditions of the datasets.
-
-Unless a license explicitly grants permission, the presence of a file in this repository should not be interpreted as permission to reuse, modify, or redistribute it.
-
-## Acknowledgments
-
-This repository uses data and pretrained language models developed by their respective authors and communities. Cite the M4 benchmark, the external Zenodo dataset, and each pretrained model according to their original documentation and license requirements.
+This repository is archived on Zenodo ([10.5281/zenodo.22804244](https://doi.org/10.5281/zenodo.22804244)); the Zenodo record
+lists the authors and the DOI of each release. Please also cite M4 and the pretrained models used.

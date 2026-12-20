@@ -1,0 +1,10 @@
+﻿condition,n_documents,n_groups,human_n,ai_n,min_words,median_words
+original,5979,2958,2979,3000,20,306.0
+length_balanced_pair,1194,595,597,597,196,307.0
+random_subset_matched,1194,592,597,597,22,308.5
+cohort_full,4556,2237,2278,2278,200,314.0
+trunc_50,4556,2237,2278,2278,50,50.0
+trunc_100,4556,2237,2278,2278,100,100.0
+trunc_200,4556,2237,2278,2278,200,200.0
+journalistic_cues_removed,5979,2958,2979,3000,20,306.0
+editorial_pairs_removed,4499,2237,2239,2260,20,305.0

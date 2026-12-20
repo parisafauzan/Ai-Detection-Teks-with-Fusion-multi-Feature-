@@ -1,0 +1,3 @@
+﻿cosine_threshold,n_clusters,docs_in_clusters,would_remove_keep1,clusters_spanning_folds,human_only,ai_only,mixed
+0.9,29,71,42,22,29,0,0
+0.8,63,162,99,50,63,0,0

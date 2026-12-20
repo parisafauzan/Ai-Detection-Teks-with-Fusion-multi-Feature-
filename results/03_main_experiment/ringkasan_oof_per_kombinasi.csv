@@ -1,0 +1,15 @@
+﻿kombinasi,n_fitur,diselamatkan,persen_dari_error
+tfidf,1,76,71.0
+tfidf+bert,2,73,68.2
+bert,1,68,63.6
+sty+tfidf+bert,3,56,52.3
+sty+bert,2,50,46.7
+sty+tfidf,2,44,41.1
+tfidf+perp,2,40,37.4
+tfidf+bert+perp,3,40,37.4
+sty,1,39,36.4
+bert+perp,2,39,36.4
+perp,1,30,28.0
+sty+tfidf+perp,3,18,16.8
+sty+perp,2,16,15.0
+sty+bert+perp,3,14,13.1

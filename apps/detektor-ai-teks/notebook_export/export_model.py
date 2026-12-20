@@ -1,31 +1,31 @@
 # ============================================================================
-# SEL EKSPOR ARTEFAK MODEL  ->  jalankan di notebook AI_Detection.ipynb
-# ----------------------------------------------------------------------------
-# Prasyarat (sudah ada di notebook Anda):
-#   - Xdf, y            (Tahap 5 - Matriks Fitur)
-#   - build_preprocessor(svd_k, pca_k)   (Tahap 5)
-#   - make_models()     (Tahap 6)
+# Model export for the demo application.
+# Run inside notebooks/supplementary/initial_experiment.ipynb, where the
+# following objects already exist:
+#   - Xdf, y                             (section 5: feature matrix)
+#   - build_preprocessor(svd_k, pca_k)   (section 5: pipeline definition)
+#   - make_models()                      (section 7: classifiers)
 #
-# Cukup dijalankan SEKALI. Hasilnya: model_detektor_catboost_469.joblib
-# Lalu salin file itu ke  backend/artifacts/  pada proyek aplikasi.
+# Produces model_detektor_catboost_469.joblib; copy it to
+# apps/detektor-ai-teks/backend/artifacts/.
 # ============================================================================
 import joblib
 import sklearn
 import catboost
 from sklearn.pipeline import Pipeline
 
-BEST_SVD, BEST_PCA = 300, 150   # konfigurasi terbaik (469 dim) sesuai jurnal
+BEST_SVD, BEST_PCA = 300, 150   # 300 + 150 + 18 + 1 = 469 dimensions
 
 final_pipe = Pipeline([
     ("pre", build_preprocessor(BEST_SVD, BEST_PCA)),
     ("clf", make_models()["CatBoost"]),
 ])
 
-# latih pada SELURUH data internal
+# train on all internal data
 final_pipe.fit(Xdf, y)
 
 joblib.dump(final_pipe, "model_detektor_catboost_469.joblib")
-print("OK -> model_detektor_catboost_469.joblib tersimpan.")
-print("Catat versi library ini dan samakan di backend/requirements.txt:")
+print("Saved model_detektor_catboost_469.joblib")
+print("Record these versions and pin them in backend/requirements.txt:")
 print("   scikit-learn =", sklearn.__version__)
 print("   catboost     =", catboost.__version__)

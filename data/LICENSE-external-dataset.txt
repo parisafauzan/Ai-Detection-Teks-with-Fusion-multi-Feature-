@@ -1,0 +1,51 @@
+LICENSE NOTICE
+===============
+
+This license applies to data/berita_eksternal_clean_long.csv (also archived on Zenodo,
+https://doi.org/10.5281/zenodo.22006290). The dataset contains two categories of content that are licensed differently.
+The license shown in the repository's metadata field applies to category 1
+only.
+
+1. DATASET COMPILATION, LABELS, METADATA, AND AI-GENERATED TEXT
+   Copyright (c) 2026 Paris Achmad Fauzan and Jasman Pardede.
+
+   This material is licensed under the Creative Commons Attribution 4.0
+   International License (CC BY 4.0), to the extent that copyright subsists
+   in it. To view a copy of this license, visit
+   https://creativecommons.org/licenses/by/4.0/
+
+   The AI-generated text was produced with third-party commercial models
+   (GPT-5.4 Mini, Claude Sonnet 4.6, Gemini 3.1 Pro) through the Notion
+   platform; the terms of service of those providers also apply.
+
+   You are free to:
+     - Share: copy and redistribute the material in any medium or format
+     - Adapt: remix, transform, and build upon the material for any purpose,
+       even commercially
+
+   Under the following terms:
+     - Attribution: You must give appropriate credit, provide a link to the
+       license, and indicate if changes were made.
+
+2. ORIGINAL HUMAN-WRITTEN NEWS ARTICLES (rows where label = 0 /
+   label_str = "manusia")
+   These articles remain the copyrighted work of their respective original
+   publishers (Kompas, Liputan6, Detik) and are NOT covered by the CC BY 4.0
+   license above. They are included in this dataset solely for
+   non-commercial academic research purposes (AI-generated-text detection
+   research), relying on Article 44(1)(a) of Indonesian Copyright Law
+   No. 28 of 2014 (use of a whole or substantial part of a work for research
+   and scientific writing is not an infringement when the source is fully
+   cited and the reasonable interests of the author or rights holder are not
+   harmed) and comparable international norms.
+
+   The authors do not claim ownership, copyright, or redistribution rights
+   over this original news text. Redistribution or commercial use of it is
+   not licensed by the authors. The publisher, title, publication date, and
+   original source URL are provided alongside every human-written document
+   for verification and attribution. Any party who holds rights to this
+   content and objects to its inclusion may contact the authors to request
+   removal or redaction in a future dataset version.
+
+Contact: Paris Achmad Fauzan / Jasman Pardede, Institut Teknologi Nasional
+(Itenas) Bandung.

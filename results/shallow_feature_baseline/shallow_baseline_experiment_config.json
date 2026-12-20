@@ -1,0 +1,29 @@
+{
+  "dataset_path": ".\\data\\dataset_berita_clean.csv",
+  "n_documents_after_filter": 5979,
+  "n_human": 2979,
+  "n_ai": 3000,
+  "n_unique_source_id": 3000,
+  "source_id_dtype": "int64",
+  "minimum_words": 20,
+  "group_cv": "GroupKFold",
+  "n_splits": 5,
+  "random_state": 42,
+  "features": [
+    "word_count",
+    "char_count_no_whitespace",
+    "average_word_length",
+    "digit_count",
+    "uppercase_ratio",
+    "quote_count",
+    "punctuation_count",
+    "date_pattern_count"
+  ],
+  "models": [
+    "Logistic Regression",
+    "Random Forest",
+    "XGBoost",
+    "CatBoost"
+  ],
+  "notes": "Shallow-feature control baseline. Dataset and text contents are not modified beyond the same loading, strip, label normalization, and >=20-word filtering used in the main notebook."
+}

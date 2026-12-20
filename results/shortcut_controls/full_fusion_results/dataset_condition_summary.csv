@@ -1,0 +1,7 @@
+﻿condition,n_documents,n_human,n_ai,n_source_id,min_words,median_words,max_words
+original,5979,2979,3000,3000,20,306.0,1959
+length_balanced,2658,1329,1329,2053,200,312.0,744
+trunc_50,5820,2910,2910,2910,50,50.0,50
+trunc_100,5782,2891,2891,2891,100,100.0,100
+trunc_200,4556,2278,2278,2278,200,200.0,200
+journalistic_cues_removed,5979,2979,3000,3000,19,306.0,1959

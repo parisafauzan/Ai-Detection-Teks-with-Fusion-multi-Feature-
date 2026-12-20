@@ -1,0 +1,50 @@
+{
+  "fusion_CatBoost": {
+    "depth": 5,
+    "learning_rate": 0.05,
+    "iterations": 500,
+    "l2_leaf_reg": 6,
+    "auto_class_weights": "Balanced",
+    "tuned_on": "fixed values, not tuned on the test data"
+  },
+  "fusion_LogReg": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "class_weight": "balanced"
+  },
+  "tfidf": {
+    "max_features": 1000,
+    "ngram_range": "(1,2)",
+    "min_df": 3,
+    "svd_components": 300
+  },
+  "indobert_fusion": {
+    "pooling_compared": [
+      "cls",
+      "mean"
+    ],
+    "pca_components": 150,
+    "max_length": 512
+  },
+  "finetune_IndoBERT": {
+    "max_len": 192,
+    "batch": 2,
+    "grad_accum": 8,
+    "epochs": 3,
+    "lr": 2e-05,
+    "class_weight": "balanced"
+  },
+  "finetune_XLMR": {
+    "max_len": 160,
+    "batch": 2,
+    "grad_accum": 8,
+    "epochs": 3,
+    "lr": 2e-05,
+    "enabled": false
+  },
+  "zero_shot": {
+    "ppl_threshold": "threshold chosen on the training folds (regrouped folds)",
+    "fast_detectgpt": "analytical variant without sampling (Indonesian GPT-2)"
+  },
+  "nested_cv_note": "SVD/PCA sizes are tuned by nested CV in 07_statistical_tests.ipynb."
+}

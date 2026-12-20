@@ -1,0 +1,26 @@
+{
+  "n_documents": 5979,
+  "n_human": 2979,
+  "n_ai": 3000,
+  "n_folds": 5,
+  "fold_scheme": "near-duplicate regrouping (01_dataset_audit), fit within folds",
+  "hyperparameters": "fixed (make_models)",
+  "catboost_fusion_oof_f1_macro": 0.9821,
+  "catboost_fusion_cv_f1_macro_mean": 0.9821,
+  "catboost_fusion_cv_f1_macro_sd": 0.0028965496715920654,
+  "catboost_total_errors": 107,
+  "catboost_FP": 48,
+  "catboost_FN": 59,
+  "rescued_by_RF_or_XGB": 35,
+  "unique_rescued_3feat": 82,
+  "unique_rescued_2feat": 93,
+  "unique_rescued_1feat": 100,
+  "persistent_errors": 7,
+  "best_config": "sty+tfidf+bert+perp + CatBoost",
+  "best_config_f1_macro": 0.9821,
+  "per_model_fusion_f1_macro": {
+    "Random Forest": 0.9727,
+    "XGBoost": 0.9819,
+    "CatBoost": 0.9821
+  }
+}

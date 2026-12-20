@@ -778,7 +778,7 @@ export default function App() {
         )}
 
         <footer className="mt-10 text-center text-xs text-muted-foreground">
-          Model deteksi teks AI untuk berita berbahasa Indonesia &middot; skripsi/jurnal
+          Model deteksi teks AI untuk berita berbahasa Indonesia &middot; penelitian
         </footer>
       </div>
     </div>

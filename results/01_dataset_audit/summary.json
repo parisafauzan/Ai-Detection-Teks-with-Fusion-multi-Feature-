@@ -1,0 +1,19 @@
+{
+  "internal_docs": 5979,
+  "internal_source_id": 3000,
+  "exact_dup_groups_strict": 1,
+  "exact_dup_extra_docs_strict": 1,
+  "human_eq_ai_pairs": 0,
+  "near_dup_pairs_cos_ge_0.90_anysrc": 73,
+  "near_dup_pairs_cos_ge_0.80_anysrc": 164,
+  "near_dup_cross_source_cos_ge_0.80": 164,
+  "near_dup_cross_source_cross_fold": 131,
+  "near_dup_clusters_cos_ge_0.90": 29,
+  "near_dup_remove_keep1_cos_ge_0.90": 42,
+  "internal_external_max_cosine": 0.627,
+  "internal_external_leak_ge_0.8": 0,
+  "external_complete_pairs": 820,
+  "external_year_2018": 807,
+  "external_year_2019": 7,
+  "external_year_2020": 6
+}

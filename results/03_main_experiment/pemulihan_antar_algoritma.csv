@@ -1,0 +1,5 @@
+﻿penolong,menyelamatkan,persen_dari_error
+Random Forest,27,25.2
+XGBoost,17,15.9
+RF atau XGBoost (>=1 benar),35,32.7
+keduanya salah (sulit),72,67.3

@@ -1,0 +1,22 @@
+{
+  "external_docs": 1640,
+  "external_pairs": 820,
+  "generators": {
+    "GPT": 274,
+    "Gemini": 273,
+    "Claude": 273
+  },
+  "publishers": {
+    "Kompas": 686,
+    "Liputan6": 494,
+    "Detik": 460
+  },
+  "external_Shallow8_f1macro": 0.8815,
+  "external_Shallow8_f1AI": 0.8763,
+  "external_Stylometry18_f1macro": 0.8003,
+  "external_Stylometry18_f1AI": 0.7745,
+  "external_PPL_only_f1macro": 0.9248,
+  "external_PPL_only_f1AI": 0.9283,
+  "external_Full_Fusion_f1macro": 0.9866,
+  "external_Full_Fusion_f1AI": 0.9866
+}

@@ -1,0 +1,4 @@
+﻿Model,Total salah,FP (manusia->AI),FN (AI->manusia),F1-macro
+Random Forest,163,54,109,0.9727
+XGBoost,108,40,68,0.9819
+CatBoost,107,48,59,0.9821

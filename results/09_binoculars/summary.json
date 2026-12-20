@@ -1,0 +1,44 @@
+{
+  "method": "Binoculars (small model pair)",
+  "observer": "Qwen/Qwen2.5-0.5B",
+  "performer": "Qwen/Qwen2.5-0.5B-Instruct",
+  "max_tokens": 512,
+  "direction": "low=AI",
+  "internal_oof": {
+    "n": 5979,
+    "accuracy": 0.9473,
+    "balanced_accuracy": 0.9473,
+    "f1_macro": 0.9473,
+    "precision_AI": 0.9494,
+    "recall_AI": 0.9453,
+    "TN": 2828,
+    "FP": 151,
+    "FN": 164,
+    "TP": 2836,
+    "roc_auc": 0.9884
+  },
+  "external": {
+    "n": 1640,
+    "accuracy": 0.9616,
+    "balanced_accuracy": 0.9616,
+    "f1_macro": 0.9616,
+    "precision_AI": 0.961,
+    "recall_AI": 0.9622,
+    "TN": 788,
+    "FP": 32,
+    "FN": 31,
+    "TP": 789,
+    "roc_auc": 0.9941
+  },
+  "external_note": "external id is the pair id; scores are keyed per document (hu_/ai_)",
+  "reference": {
+    "fusion_catboost": {
+      "internal_f1_macro": 0.9821,
+      "external_f1_macro": 0.9866
+    },
+    "fast_detectgpt": {
+      "internal_f1_macro": 0.9083,
+      "external_f1_macro": 0.9462
+    }
+  }
+}

@@ -1,0 +1,5 @@
+﻿condition,n_documents,n_pairs,human_n,ai_n,min_words,median_words,max_words
+cohort_full,4556,2278,2278,2278,200,314.0,1959
+trunc_50,4556,2278,2278,2278,50,50.0,50
+trunc_100,4556,2278,2278,2278,100,100.0,100
+trunc_200,4556,2278,2278,2278,200,200.0,200

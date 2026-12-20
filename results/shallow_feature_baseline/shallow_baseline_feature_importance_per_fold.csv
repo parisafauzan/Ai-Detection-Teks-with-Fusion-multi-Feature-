@@ -1,0 +1,161 @@
+﻿model,fold,feature,normalized_importance
+Logistic Regression,1,word_count,0.09443252823106714
+Logistic Regression,1,char_count_no_whitespace,0.36313997922310154
+Logistic Regression,1,average_word_length,0.022762961017361895
+Logistic Regression,1,digit_count,0.06915697246099055
+Logistic Regression,1,uppercase_ratio,0.14600602905066493
+Logistic Regression,1,quote_count,0.025557100146063313
+Logistic Regression,1,punctuation_count,0.27563379896627066
+Logistic Regression,1,date_pattern_count,0.003310630904479942
+Logistic Regression,2,word_count,0.10071108787515276
+Logistic Regression,2,char_count_no_whitespace,0.37384706839513904
+Logistic Regression,2,average_word_length,0.012946711911787218
+Logistic Regression,2,digit_count,0.06874722778623822
+Logistic Regression,2,uppercase_ratio,0.14082760151132556
+Logistic Regression,2,quote_count,0.02287328830994637
+Logistic Regression,2,punctuation_count,0.27790525605852
+Logistic Regression,2,date_pattern_count,0.002141758151890755
+Logistic Regression,3,word_count,0.13747379654306402
+Logistic Regression,3,char_count_no_whitespace,0.37813473605603626
+Logistic Regression,3,average_word_length,0.011093437691930086
+Logistic Regression,3,digit_count,0.0677577192445451
+Logistic Regression,3,uppercase_ratio,0.12631689071891317
+Logistic Regression,3,quote_count,0.024320579215999154
+Logistic Regression,3,punctuation_count,0.24719642941240302
+Logistic Regression,3,date_pattern_count,0.007706411117109277
+Logistic Regression,4,word_count,0.11050685029519398
+Logistic Regression,4,char_count_no_whitespace,0.3658983791006962
+Logistic Regression,4,average_word_length,0.01755225131365974
+Logistic Regression,4,digit_count,0.07034174032882001
+Logistic Regression,4,uppercase_ratio,0.14178963445235704
+Logistic Regression,4,quote_count,0.025843726748602355
+Logistic Regression,4,punctuation_count,0.26223761960421405
+Logistic Regression,4,date_pattern_count,0.005829798156456688
+Logistic Regression,5,word_count,0.10807238265198975
+Logistic Regression,5,char_count_no_whitespace,0.3746298195372996
+Logistic Regression,5,average_word_length,0.012069693473893372
+Logistic Regression,5,digit_count,0.07265289342434793
+Logistic Regression,5,uppercase_ratio,0.13660593598247844
+Logistic Regression,5,quote_count,0.02472477312581259
+Logistic Regression,5,punctuation_count,0.2680226327155445
+Logistic Regression,5,date_pattern_count,0.003221869088633834
+Random Forest,1,word_count,0.162197548630653
+Random Forest,1,char_count_no_whitespace,0.2338509687860711
+Random Forest,1,average_word_length,0.05866915735919847
+Random Forest,1,digit_count,0.08746949753432244
+Random Forest,1,uppercase_ratio,0.22058322169852
+Random Forest,1,quote_count,0.04997424122448367
+Random Forest,1,punctuation_count,0.16149402347383465
+Random Forest,1,date_pattern_count,0.025761341292916812
+Random Forest,2,word_count,0.1605056785591921
+Random Forest,2,char_count_no_whitespace,0.24208498775166368
+Random Forest,2,average_word_length,0.05332322975860568
+Random Forest,2,digit_count,0.08546161582131168
+Random Forest,2,uppercase_ratio,0.21806418501300015
+Random Forest,2,quote_count,0.04420038960842313
+Random Forest,2,punctuation_count,0.16622069732014583
+Random Forest,2,date_pattern_count,0.030139216167657884
+Random Forest,3,word_count,0.1667582249490142
+Random Forest,3,char_count_no_whitespace,0.23815691807153458
+Random Forest,3,average_word_length,0.05381860107444988
+Random Forest,3,digit_count,0.09061538866651693
+Random Forest,3,uppercase_ratio,0.21864862740380525
+Random Forest,3,quote_count,0.045439649634218295
+Random Forest,3,punctuation_count,0.15980582865924894
+Random Forest,3,date_pattern_count,0.02675676154121201
+Random Forest,4,word_count,0.16263908076277098
+Random Forest,4,char_count_no_whitespace,0.23414278070601224
+Random Forest,4,average_word_length,0.05677315402507698
+Random Forest,4,digit_count,0.08251851738953936
+Random Forest,4,uppercase_ratio,0.22502929831625668
+Random Forest,4,quote_count,0.04202863467950354
+Random Forest,4,punctuation_count,0.17302531636903423
+Random Forest,4,date_pattern_count,0.02384321775180588
+Random Forest,5,word_count,0.16255686671889397
+Random Forest,5,char_count_no_whitespace,0.24266993646498966
+Random Forest,5,average_word_length,0.0511170766632987
+Random Forest,5,digit_count,0.08349067222401807
+Random Forest,5,uppercase_ratio,0.22043590254342676
+Random Forest,5,quote_count,0.042306551486607946
+Random Forest,5,punctuation_count,0.16918804947674326
+Random Forest,5,date_pattern_count,0.028234944422021638
+XGBoost,1,word_count,0.0883799554649002
+XGBoost,1,char_count_no_whitespace,0.2293090637131175
+XGBoost,1,average_word_length,0.03237298827807623
+XGBoost,1,digit_count,0.07123506708092887
+XGBoost,1,uppercase_ratio,0.22943494872100728
+XGBoost,1,quote_count,0.06445771359715292
+XGBoost,1,punctuation_count,0.2504152916309939
+XGBoost,1,date_pattern_count,0.0343949715138231
+XGBoost,2,word_count,0.08714012541949376
+XGBoost,2,char_count_no_whitespace,0.23286122879799517
+XGBoost,2,average_word_length,0.03274104274090997
+XGBoost,2,digit_count,0.07145130421366382
+XGBoost,2,uppercase_ratio,0.24685034910290393
+XGBoost,2,quote_count,0.062439328061362265
+XGBoost,2,punctuation_count,0.233920999350518
+XGBoost,2,date_pattern_count,0.03259562231315308
+XGBoost,3,word_count,0.0864582172129355
+XGBoost,3,char_count_no_whitespace,0.23855697042240334
+XGBoost,3,average_word_length,0.03218066921022523
+XGBoost,3,digit_count,0.0766971375034539
+XGBoost,3,uppercase_ratio,0.22148620092185434
+XGBoost,3,quote_count,0.06186707786319802
+XGBoost,3,punctuation_count,0.25329463541680713
+XGBoost,3,date_pattern_count,0.029459091449122513
+XGBoost,4,word_count,0.09035401500679255
+XGBoost,4,char_count_no_whitespace,0.22326990594768423
+XGBoost,4,average_word_length,0.036568814865048975
+XGBoost,4,digit_count,0.07138804705343632
+XGBoost,4,uppercase_ratio,0.23705199062899454
+XGBoost,4,quote_count,0.06030097907060093
+XGBoost,4,punctuation_count,0.2519535251012913
+XGBoost,4,date_pattern_count,0.0291127223261511
+XGBoost,5,word_count,0.08179168007041573
+XGBoost,5,char_count_no_whitespace,0.2363452349883018
+XGBoost,5,average_word_length,0.031906729881512046
+XGBoost,5,digit_count,0.07848932213946734
+XGBoost,5,uppercase_ratio,0.22920982919734798
+XGBoost,5,quote_count,0.06283535504020894
+XGBoost,5,punctuation_count,0.2491990654185867
+XGBoost,5,date_pattern_count,0.030222783264159475
+CatBoost,1,word_count,0.16809443140784727
+CatBoost,1,char_count_no_whitespace,0.24005266293141989
+CatBoost,1,average_word_length,0.05944997863504778
+CatBoost,1,digit_count,0.09792479937327027
+CatBoost,1,uppercase_ratio,0.15703191277803205
+CatBoost,1,quote_count,0.05865622472858015
+CatBoost,1,punctuation_count,0.19073739283033658
+CatBoost,1,date_pattern_count,0.02805259731546607
+CatBoost,2,word_count,0.12981775669140586
+CatBoost,2,char_count_no_whitespace,0.2668626509991012
+CatBoost,2,average_word_length,0.07578476128298511
+CatBoost,2,digit_count,0.0991786313253347
+CatBoost,2,uppercase_ratio,0.1635266060767622
+CatBoost,2,quote_count,0.059335675790526024
+CatBoost,2,punctuation_count,0.1812475866621349
+CatBoost,2,date_pattern_count,0.02424633117174998
+CatBoost,3,word_count,0.13366714298596866
+CatBoost,3,char_count_no_whitespace,0.30128284376675707
+CatBoost,3,average_word_length,0.05638111012671105
+CatBoost,3,digit_count,0.10408107947524879
+CatBoost,3,uppercase_ratio,0.14937181739705302
+CatBoost,3,quote_count,0.06461859999736602
+CatBoost,3,punctuation_count,0.16638421129268055
+CatBoost,3,date_pattern_count,0.024213194958214803
+CatBoost,4,word_count,0.14810318937649317
+CatBoost,4,char_count_no_whitespace,0.256338313395368
+CatBoost,4,average_word_length,0.06939470736091714
+CatBoost,4,digit_count,0.10079463428782655
+CatBoost,4,uppercase_ratio,0.1588785869026565
+CatBoost,4,quote_count,0.05921125837925487
+CatBoost,4,punctuation_count,0.1805009079028995
+CatBoost,4,date_pattern_count,0.02677840239458429
+CatBoost,5,word_count,0.15574299742322095
+CatBoost,5,char_count_no_whitespace,0.2560728969084649
+CatBoost,5,average_word_length,0.061557910252259394
+CatBoost,5,digit_count,0.10738364820389801
+CatBoost,5,uppercase_ratio,0.15775733471321196
+CatBoost,5,quote_count,0.056327401280346835
+CatBoost,5,punctuation_count,0.18172073068378605
+CatBoost,5,date_pattern_count,0.023437080534811843

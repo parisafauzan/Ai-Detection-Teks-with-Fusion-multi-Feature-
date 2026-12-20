@@ -1,0 +1,152 @@
+{
+  "external_data_used": false,
+  "external_data_used_for_tuning_or_model_selection": false,
+  "n_folds_completed": 25,
+  "pipeline_all_fit_on_train_only": true,
+  "repeated_summary": [
+    {
+      "model": "Fusion_CatBoost",
+      "n_folds": 25,
+      "f1_macro_mean": 0.9831,
+      "f1_macro_sd_folds": 0.0039,
+      "f1_macro_ci95_NB_low": 0.9788,
+      "f1_macro_ci95_NB_high": 0.9874,
+      "f1_macro_min": 0.9716,
+      "f1_macro_max": 0.99,
+      "accuracy_mean": 0.9831,
+      "roc_auc_mean": 0.9985
+    },
+    {
+      "model": "Fusion_minus_tfidf_CatBoost",
+      "n_folds": 25,
+      "f1_macro_mean": 0.9824,
+      "f1_macro_sd_folds": 0.0034,
+      "f1_macro_ci95_NB_low": 0.9786,
+      "f1_macro_ci95_NB_high": 0.9861,
+      "f1_macro_min": 0.9724,
+      "f1_macro_max": 0.9875,
+      "accuracy_mean": 0.9824,
+      "roc_auc_mean": 0.9985
+    },
+    {
+      "model": "Fusion_XGBoost",
+      "n_folds": 25,
+      "f1_macro_mean": 0.9819,
+      "f1_macro_sd_folds": 0.0035,
+      "f1_macro_ci95_NB_low": 0.9781,
+      "f1_macro_ci95_NB_high": 0.9858,
+      "f1_macro_min": 0.9724,
+      "f1_macro_max": 0.9866,
+      "accuracy_mean": 0.9819,
+      "roc_auc_mean": 0.9986
+    },
+    {
+      "model": "Fusion_minus_bert_CatBoost",
+      "n_folds": 25,
+      "f1_macro_mean": 0.9801,
+      "f1_macro_sd_folds": 0.0032,
+      "f1_macro_ci95_NB_low": 0.9766,
+      "f1_macro_ci95_NB_high": 0.9837,
+      "f1_macro_min": 0.9716,
+      "f1_macro_max": 0.9849,
+      "accuracy_mean": 0.9801,
+      "roc_auc_mean": 0.9978
+    },
+    {
+      "model": "Fusion_LogReg",
+      "n_folds": 25,
+      "f1_macro_mean": 0.9774,
+      "f1_macro_sd_folds": 0.0047,
+      "f1_macro_ci95_NB_low": 0.9722,
+      "f1_macro_ci95_NB_high": 0.9825,
+      "f1_macro_min": 0.9657,
+      "f1_macro_max": 0.9875,
+      "accuracy_mean": 0.9774,
+      "roc_auc_mean": 0.9975
+    },
+    {
+      "model": "Fusion_minus_sty_CatBoost",
+      "n_folds": 25,
+      "f1_macro_mean": 0.9768,
+      "f1_macro_sd_folds": 0.0045,
+      "f1_macro_ci95_NB_low": 0.9718,
+      "f1_macro_ci95_NB_high": 0.9818,
+      "f1_macro_min": 0.9657,
+      "f1_macro_max": 0.9824,
+      "accuracy_mean": 0.9768,
+      "roc_auc_mean": 0.9975
+    },
+    {
+      "model": "Fusion_RandomForest",
+      "n_folds": 25,
+      "f1_macro_mean": 0.9749,
+      "f1_macro_sd_folds": 0.0046,
+      "f1_macro_ci95_NB_low": 0.9698,
+      "f1_macro_ci95_NB_high": 0.9801,
+      "f1_macro_min": 0.9649,
+      "f1_macro_max": 0.9841,
+      "accuracy_mean": 0.9749,
+      "roc_auc_mean": 0.9971
+    },
+    {
+      "model": "Fusion_minus_ppl_CatBoost",
+      "n_folds": 25,
+      "f1_macro_mean": 0.9716,
+      "f1_macro_sd_folds": 0.0052,
+      "f1_macro_ci95_NB_low": 0.9658,
+      "f1_macro_ci95_NB_high": 0.9774,
+      "f1_macro_min": 0.9607,
+      "f1_macro_max": 0.9799,
+      "accuracy_mean": 0.9716,
+      "roc_auc_mean": 0.9966
+    },
+    {
+      "model": "Stylometry18_CatBoost",
+      "n_folds": 25,
+      "f1_macro_mean": 0.936,
+      "f1_macro_sd_folds": 0.0089,
+      "f1_macro_ci95_NB_low": 0.9261,
+      "f1_macro_ci95_NB_high": 0.9458,
+      "f1_macro_min": 0.9239,
+      "f1_macro_max": 0.9548,
+      "accuracy_mean": 0.936,
+      "roc_auc_mean": 0.9847
+    },
+    {
+      "model": "Shallow8_CatBoost",
+      "n_folds": 25,
+      "f1_macro_mean": 0.9036,
+      "f1_macro_sd_folds": 0.0089,
+      "f1_macro_ci95_NB_low": 0.8937,
+      "f1_macro_ci95_NB_high": 0.9136,
+      "f1_macro_min": 0.8854,
+      "f1_macro_max": 0.918,
+      "accuracy_mean": 0.9037,
+      "roc_auc_mean": 0.966
+    },
+    {
+      "model": "PPL_only_CatBoost",
+      "n_folds": 25,
+      "f1_macro_mean": 0.8942,
+      "f1_macro_sd_folds": 0.0111,
+      "f1_macro_ci95_NB_low": 0.8818,
+      "f1_macro_ci95_NB_high": 0.9065,
+      "f1_macro_min": 0.8702,
+      "f1_macro_max": 0.9188,
+      "accuracy_mean": 0.8942,
+      "roc_auc_mean": 0.9484
+    }
+  ],
+  "nested_svd_pca": {
+    "f1_nested_mean": 0.9817671427936073,
+    "f1_default_mean": 0.9821045697753561,
+    "diff_mean": -0.0003374269817487896,
+    "inner_range": 0.0020492390408053396
+  },
+  "nested_catboost": {
+    "f1_nested_mean": 0.981938304691627,
+    "f1_default_mean": 0.9821045697753561,
+    "diff_mean": -0.00016626508372916682,
+    "inner_range": 0.0010874507712405057
+  }
+}

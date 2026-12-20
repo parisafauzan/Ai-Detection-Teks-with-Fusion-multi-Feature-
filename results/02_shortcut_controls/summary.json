@@ -1,0 +1,11 @@
+{
+  "n_conditions": 9,
+  "fold": "regrouped (01_dataset_audit)",
+  "bootstrap_reps": 2000,
+  "fusion_original_f1": 0.9819360810834503,
+  "fusion_trunc50_f1": 0.8827173737683905,
+  "fusion_lenbal_f1": 0.9614573978297706,
+  "fusion_editorial_removed_f1": 0.9822755953126073,
+  "shallow_original_f1": 0.9354171147587145,
+  "random_label_f1": 0.5054541852113777
+}

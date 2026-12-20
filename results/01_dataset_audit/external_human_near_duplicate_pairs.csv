@@ -1,0 +1,11 @@
+﻿id_a,id_b,pub_a,pub_b,cosine
+39,47,Kompas,Kompas,0.8102
+80,107,Detik,Liputan6,0.8033
+163,191,Kompas,Kompas,0.8107
+270,276,Kompas,Kompas,0.9027
+338,352,Liputan6,Liputan6,0.9326
+384,386,Kompas,Kompas,0.9247
+729,730,Detik,Detik,0.8764
+729,731,Detik,Detik,0.8829
+730,731,Detik,Detik,0.8324
+740,754,Detik,Detik,0.8208

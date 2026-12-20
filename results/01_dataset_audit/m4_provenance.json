@@ -1,0 +1,36 @@
+{
+  "n_pairs_in_file": 3000,
+  "n_source_id": 3000,
+  "generators": {
+    "gpt-3.5-turbo": 3000
+  },
+  "source_field": {
+    "id_newspapers_2018": 3000
+  },
+  "human_text_lt20w": 21,
+  "machine_text_lt20w": 0,
+  "example_prompt": "Tulislah suatu artikel berita yang berjudul \"Lorenzo Ingin Samai Rekor Rossi dan Stoner\". Artikelnya harus mengandung paling tidak 300 kata dalam bahasa Indonesia.               Tambahkan \"Jakarta, CNN Indonesia -- \" di awal artikel.",
+  "source_id_missing_human_after_clean": [
+    73,
+    372,
+    386,
+    425,
+    426,
+    784,
+    813,
+    971,
+    1181,
+    1268,
+    1463,
+    1612,
+    1686,
+    1754,
+    1906,
+    2194,
+    2427,
+    2455,
+    2518,
+    2614
+  ],
+  "n_source_id_missing_human": 21
+}

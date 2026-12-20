@@ -1,0 +1,2 @@
+﻿bin_width_words,n_human,n_ai,human_mean_words,ai_mean_words,human_median_words,ai_median_words,word_count_SMD_AI_minus_Human,word_count_KS_statistic,word_count_KS_pvalue,n_complete_source_ids_before_matching,n_source_ids_after_matching
+25,1329,1329,322.75319789315273,323.4153498871332,312.0,313.0,0.011742965042487626,0.045146726862302484,0.1332071320764024,2979,2053

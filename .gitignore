@@ -1,29 +1,19 @@
-# Python environments and generated files
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
 .venv/
 venv/
 env/
-ENV/
-**/.venv/
-**/venv/
-**/env/
-__pycache__/
-**/__pycache__/
-*.py[cod]
-*$py.class
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.ipynb_checkpoints/
 
-# Node.js and frontend build output
+# Node / frontend build output
 node_modules/
-**/node_modules/
 dist/
-**/dist/
 build/
-**/build/
 .vite/
-**/.vite/
 coverage/
 *.tsbuildinfo
 
@@ -33,17 +23,24 @@ coverage/
 !.env.example
 *.local
 
-# Model and dataset caches generated at runtime
+# Caches and checkpoints recreated by the notebooks
 .cache/
-**/.cache/
 huggingface_cache/
-**/huggingface_cache/
-features_cache*/
-**/features_cache*/
 catboost_info/
-**/catboost_info/
+features_cache*/
+feature_cache/
+ft_cache/
+score_cache/
+nested_cache/
+rep_cache/
+rep_cache_refit/
+oof_parts/
+ckpt/
+results/cache/
+results/**/*.zip
+results/**/*.pkl
 
-# Generated temporary files and logs
+# Logs and temporary files
 *.log
 *.tmp
 *.temp
@@ -52,15 +49,10 @@ catboost_info/
 # OS and editor files
 .DS_Store
 Thumbs.db
+desktop.ini
 .vscode/
 .idea/
 
-# Local application artifacts and exports
-apps/**/backend/artifacts/*.tmp
+# Application uploads
 apps/**/backend/uploads/
-
-notebooks/**/AI_Detection_revisi_bab4_terurut_github_REVISI_12_19_21.ipynb
-apps/dektektor-ai-detection/backend/sebelumnya/**
-apps/dektektor-ai-detection/backend/sebelumnyav1/**
-apps/dektektor-ai-detection/frontend/sebelumnya/**
-apps/dektektor-ai-detection/frontend/sebelumnyav1/**
+apps/**/backend/artifacts/*.tmp

@@ -1,0 +1,84 @@
+{
+  "ft_max_len": 512,
+  "epochs": 3,
+  "effective_batch": 16,
+  "threshold_internal": 0.94,
+  "metrics": [
+    {
+      "split": "internal_OOF",
+      "model": "FT_IndoBERT_512",
+      "threshold": 0.5,
+      "f1_macro": 0.9878,
+      "accuracy": 0.9878,
+      "balanced_accuracy": 0.9878,
+      "precision_AI": 0.9791,
+      "recall_AI": 0.997,
+      "roc_auc": 0.9988,
+      "TN": 2915,
+      "FP": 64,
+      "FN": 9,
+      "TP": 2991
+    },
+    {
+      "split": "internal_OOF",
+      "model": "FT_IndoBERT_512_tuned_thr",
+      "threshold": 0.94,
+      "f1_macro": 0.9888,
+      "accuracy": 0.9888,
+      "balanced_accuracy": 0.9888,
+      "precision_AI": 0.9819,
+      "recall_AI": 0.996,
+      "roc_auc": 0.9988,
+      "TN": 2924,
+      "FP": 55,
+      "FN": 12,
+      "TP": 2988
+    },
+    {
+      "split": "external",
+      "model": "FT_IndoBERT_512",
+      "threshold": 0.5,
+      "f1_macro": 0.9823,
+      "accuracy": 0.9823,
+      "balanced_accuracy": 0.9823,
+      "precision_AI": 0.9658,
+      "recall_AI": 1.0,
+      "roc_auc": 0.9999,
+      "TN": 791,
+      "FP": 29,
+      "FN": 0,
+      "TP": 820
+    },
+    {
+      "split": "external",
+      "model": "FT_IndoBERT_512_tuned_thr",
+      "threshold": 0.94,
+      "f1_macro": 0.9854,
+      "accuracy": 0.9854,
+      "balanced_accuracy": 0.9854,
+      "precision_AI": 0.9716,
+      "recall_AI": 1.0,
+      "roc_auc": 0.9999,
+      "TN": 796,
+      "FP": 24,
+      "FN": 0,
+      "TP": 820
+    }
+  ],
+  "mcnemar_vs_fusion": [
+    {
+      "split": "internal_OOF",
+      "comparison": "Fusion_cls_CatBoost vs FT_IndoBERT_512(tuned)",
+      "ref_only_correct": 50,
+      "other_only_correct": 90,
+      "p_mcnemar": 0.0009131128740015805
+    },
+    {
+      "split": "external",
+      "comparison": "Fusion_cls_CatBoost vs FT_IndoBERT_512(tuned)",
+      "ref_only_correct": 45,
+      "other_only_correct": 41,
+      "p_mcnemar": 0.7465343822890574
+    }
+  ]
+}

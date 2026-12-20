@@ -1,0 +1,11 @@
+comparison,median_p_holm,repeats_significant_holm,n_repeats,median_ref_only,median_other_only
+Fusion_CatBoost vs Fusion_LogReg,0.04427315414280648,3,5,109.0,74.0
+Fusion_CatBoost vs Fusion_RandomForest,2.0666648309172134e-08,5,5,89.0,26.0
+Fusion_CatBoost vs Fusion_XGBoost,1.0,0,5,18.0,15.0
+Fusion_CatBoost vs Fusion_minus_bert_CatBoost,0.045323936734348536,3,5,26.0,10.0
+Fusion_CatBoost vs Fusion_minus_ppl_CatBoost,9.7446328318847e-07,5,5,119.0,49.0
+Fusion_CatBoost vs Fusion_minus_sty_CatBoost,0.0008619215066340912,4,5,75.0,34.0
+Fusion_CatBoost vs Fusion_minus_tfidf_CatBoost,0.9462593197822571,0,5,18.0,13.0
+Fusion_CatBoost vs PPL_only_CatBoost,2.4590105338125085e-130,5,5,555.0,25.0
+Fusion_CatBoost vs Shallow8_CatBoost,6.075448021983211e-101,5,5,516.0,45.0
+Fusion_CatBoost vs Stylometry18_CatBoost,5.186628342531276e-57,5,5,314.0,33.0

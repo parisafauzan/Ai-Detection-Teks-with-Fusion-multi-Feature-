@@ -1,0 +1,24 @@
+{
+  "internal_oof": {
+    "FT_IndoBERT": 0.9563,
+    "FastDetectGPT": 0.9083,
+    "Fusion_cls_CatBoost": 0.9821,
+    "Fusion_cls_LogReg": 0.9766,
+    "Fusion_mean_CatBoost": 0.9816,
+    "Fusion_mean_LogReg": 0.9763,
+    "PPL_threshold": 0.8952
+  },
+  "external": {
+    "Fusion_cls_CatBoost": 0.9866,
+    "Fusion_cls_LogReg": 0.9805,
+    "Fusion_mean_CatBoost": 0.9787,
+    "Fusion_mean_LogReg": 0.9799,
+    "FT_IndoBERT": 0.9468,
+    "PPL_threshold": 0.9267,
+    "FastDetectGPT": 0.9462
+  },
+  "proposed_reference": {
+    "internal_f1_macro": 0.982,
+    "external_f1_macro": 0.987
+  }
+}

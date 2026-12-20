@@ -1,0 +1,33 @@
+{
+  "dataset_path": ".\\data\\dataset_berita_clean.csv",
+  "dataset_rows_after_filter": 5979,
+  "unique_source_id": 3000,
+  "active_conditions": [
+    "original",
+    "length_balanced_pair",
+    "cohort_full",
+    "trunc_50",
+    "trunc_100",
+    "trunc_200",
+    "journalistic_cues_removed"
+  ],
+  "n_splits": 5,
+  "random_state": 42,
+  "minimum_article_words": 20,
+  "selected_length_caliper": 35,
+  "length_balance_criteria": {
+    "abs_SMD_max": 0.1,
+    "KS_max": 0.1
+  },
+  "svd_components": 300,
+  "pca_components": 150,
+  "tfidf_max_features": 1000,
+  "ppl_model": "cahya/gpt2-small-indonesian-522M",
+  "ppl_chunk_size": 512,
+  "bert_model": "indobenchmark/indobert-base-p1",
+  "bert_max_length": 512,
+  "run_shallow_cv": true,
+  "run_feature_extraction": true,
+  "run_full_fusion_cv": true,
+  "run_ppl_sty_ablation": true
+}

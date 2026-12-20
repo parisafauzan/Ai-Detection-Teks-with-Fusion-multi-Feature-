@@ -1,0 +1,3 @@
+split,comparison,ref_only_correct,other_only_correct,p_mcnemar
+internal_OOF,Fusion_cls_CatBoost vs FT_IndoBERT_512(tuned),50,90,0.0009131128740015805
+external,Fusion_cls_CatBoost vs FT_IndoBERT_512(tuned),45,41,0.7465343822890574

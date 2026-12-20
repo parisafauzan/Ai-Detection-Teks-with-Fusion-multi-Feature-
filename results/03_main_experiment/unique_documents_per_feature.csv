@@ -1,0 +1,5 @@
+﻿Feature,removed_combination,unique_documents,AI,human,proportion_AI_%
+Perplexity,sty+tfidf+bert,121,51,70,42.1
+Stylometry,tfidf+bert+perp,65,23,42,35.4
+IndoBERT,sty+tfidf+perp,30,21,9,70.0
+TF-IDF,sty+bert+perp,18,12,6,66.7
